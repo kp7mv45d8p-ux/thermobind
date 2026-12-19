@@ -1,7 +1,9 @@
 import { Eraser } from 'lucide-react';
+import { conditionStewardship, type ConditionId } from '../data/conditionStewardship';
 
 export type AgeGroup = 'neonate' | 'infant' | 'child' | 'adolescent' | 'adult';
 export type PatientSex = 'female' | 'male' | 'other';
+type PatientCondition = ConditionId | '' | 'other-infection' | 'undetermined';
 
 export interface PatientSession {
   name: string;
@@ -11,7 +13,7 @@ export interface PatientSession {
   weightKg: string;
   sex: PatientSex | '';
   pregnantOrLactating: boolean;
-  diagnosis: string;
+  conditionId: PatientCondition;
   previousMedications: string;
   currentMedications: string;
   allergies: string;
@@ -25,7 +27,7 @@ export const initialPatientSession: PatientSession = {
   weightKg: '',
   sex: '',
   pregnantOrLactating: false,
-  diagnosis: '',
+  conditionId: '',
   previousMedications: '',
   currentMedications: '',
   allergies: '',
@@ -89,14 +91,13 @@ export default function PatientIntake({ value, onChange, onClear }: Props) {
           </select>
         </label>
         <label className="field-label">Condition / Diagnosis
-          <select value={value.diagnosis} onChange={event => update('diagnosis', event.target.value)}>
+          <select value={value.conditionId} onChange={event => update('conditionId', event.target.value as PatientCondition)}>
             <option value="">Select condition / diagnosis</option>
-            <option>Urinary tract infection</option>
-            <option>Sepsis / severe infection</option>
-            <option>Pneumonia</option>
-            <option>Skin / soft tissue infection</option>
-            <option>Other infection</option>
-            <option>Not yet determined</option>
+            {conditionStewardship.map(condition => (
+              <option key={condition.id} value={condition.id}>{condition.name}</option>
+            ))}
+            <option value="other-infection">Other infection</option>
+            <option value="undetermined">Not yet determined</option>
           </select>
         </label>
         <div className="field-label pregnancy-toggle-field">

@@ -5,9 +5,11 @@ import StewardshipResult from './components/StewardshipResult';
 import UcgReference from './components/UcgReference';
 import PipelineAndSafety from './components/PipelineAndSafety';
 import PatientIntake, { initialPatientSession, type PatientSession } from './components/PatientIntake';
+import StewardshipConditions from './components/StewardshipConditions';
 import type { ClinicalContext, StripOutcome } from './data/ucgAwareRules';
+import type { ConditionId } from './data/conditionStewardship';
 
-type Tab = 'read' | 'reference' | 'about';
+type Tab = 'read' | 'stewardship' | 'reference' | 'about';
 
 const initialContext: ClinicalContext = { syndrome: 'uti', stability: 'stable', pregnancy: 'unknown', renalConcern: 'unknown' };
 
@@ -61,6 +63,7 @@ export default function App() {
         </section>
         <nav className="tabs" aria-label="Main navigation">
           <button onClick={() => setTab('read')} className={tab === 'read' ? 'active' : ''}><Activity size={16} /> Read & interpret</button>
+          <button onClick={() => setTab('stewardship')} className={tab === 'stewardship' ? 'active' : ''}><Check size={16} /> Stewardship</button>
           <button onClick={() => setTab('reference')} className={tab === 'reference' ? 'active' : ''}><BookOpen size={16} /> UCG / AWaRe guide</button>
           <button onClick={() => setTab('about')} className={tab === 'about' ? 'active' : ''}><Check size={16} /> Pipeline & safety</button>
         </nav>
@@ -69,6 +72,12 @@ export default function App() {
           <StripScanner key={sessionKey} outcome={outcome} onOutcomeChange={setOutcome} context={context} onContextChange={setContext} />
           <StewardshipResult outcome={outcome} context={context} />
         </>}
+        {tab === 'stewardship' && (
+          <StewardshipConditions
+            selectedCondition={patientSession.conditionId}
+            onConditionSelect={(condition: ConditionId) => setPatientSession(session => ({ ...session, conditionId: condition }))}
+          />
+        )}
         {tab === 'reference' && <UcgReference />}
         {tab === 'about' && <PipelineAndSafety />}
       </main>

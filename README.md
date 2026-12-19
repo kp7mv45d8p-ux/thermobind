@@ -15,6 +15,7 @@ Create a production build with `npm run build`, then preview it with `npm run pr
 
 - Choose **Control + Test**, **Control only**, or **Invalid / No control** under Manual read. This simulator is deterministic and does not require a physical strip.
 - Select one of the sample presets to populate both strip outcome and non-identifying clinical context.
+- Use the **Stewardship** tab to search/filter UCG 2023 and WHO AWaRe condition cards. The selected condition is shared with the Condition / Diagnosis field in Step 1.
 - On a mobile browser, use **Capture photo** to open the rear camera when supported, or **Upload image** to pick an existing photo. The on-screen frame is an alignment guide. The app checks image brightness/contrast only; confirm line patterns manually using the test kit instructions.
 - Try airplane mode after the first visit to verify cached UI and UCG/AWaRe notes.
 
