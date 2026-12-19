@@ -122,6 +122,32 @@ main { max-width: 1200px; margin: auto; padding: 0 26px; }
 .toggle-control input:checked + .toggle-track::after { transform: translateX(15px); }
 .toggle-control input:focus-visible + .toggle-track { outline: 2px solid #73a08b; outline-offset: 2px; }
 .patient-intake .local-only-note { margin-top: 14px; }
+.neonatal-confirmation { display: flex; align-items: flex-start; gap: 8px; padding-top: 10px; line-height: 1.45; }
+.neonatal-confirmation input { flex: 0 0 16px; width: 16px; height: 16px; margin: 0; padding: 0; accent-color: #2e6a56; }
+.dosing-handoff { margin-bottom: 14px; padding: 20px; }
+.clinical-alert { display: flex; gap: 10px; align-items: flex-start; margin: 8px 0; padding: 11px 12px; border: 1px solid #efd2c1; border-radius: 7px; background: #fff5ed; color: #a35337; }
+.clinical-alert svg { flex: 0 0 auto; margin-top: 1px; }
+.clinical-alert p { margin: 0; font-size: 10px; font-weight: 650; line-height: 1.55; }
+.regimen-card { margin-top: 10px; padding: 14px; border: 1px solid #e3eae2; border-radius: 8px; background: #fbfcfa; }
+.regimen-heading { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.regimen-heading .aware-tag { flex: 0 0 auto; margin: 0; }
+.regimen-heading h3 { margin: 5px 0 0; color: #344c40; font-size: 13px; line-height: 1.45; }
+.regimen-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 13px 0 0; }
+.regimen-details div { min-width: 0; padding: 9px; border: 1px solid #edf0ec; border-radius: 6px; background: #fff; }
+.regimen-details dt { color: #7b8b80; font-size: 8px; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
+.regimen-details dd { margin: 4px 0 0; color: #465e50; font-size: 10px; line-height: 1.5; overflow-wrap: anywhere; }
+.regimen-note, .regimen-citation { margin: 11px 0 0; color: #758279; font-size: 9px; line-height: 1.55; }
+.regimen-citation strong { color: #506a59; }
+.verification-handoff { margin-top: 12px; padding: 13px; border: 1px solid #e8e8d8; border-radius: 7px; background: #fbfbf4; }
+.verification-banner { display: flex; gap: 9px; align-items: flex-start; color: #777346; }
+.verification-banner svg { flex: 0 0 auto; margin-top: 1px; }
+.verification-banner p { margin: 0; font-size: 9px; line-height: 1.55; }
+.verification-banner strong { color: #57583c; font-size: 10px; }
+.verification-checkbox { display: flex; gap: 9px; align-items: flex-start; margin-top: 12px; color: #4c6254; font-size: 10px; font-weight: 700; line-height: 1.5; cursor: pointer; }
+.verification-checkbox input { flex: 0 0 auto; width: 16px; height: 16px; margin: 0; accent-color: #2e6a56; }
+.copy-note-button { margin-top: 11px; }
+.copy-note-button:disabled { cursor: not-allowed; opacity: .48; }
+.copy-status { margin: 8px 0 0; color: #4b7458; font-size: 9px; }
 .paired-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
 .local-only-note { display: flex; gap: 9px; margin-top: 20px; padding: 11px; border-radius: 7px; background: #f1f6ef; color: #758474; font-size: 9px; line-height: 1.55; }
 .local-only-note strong { color: #456a4d; }
@@ -231,6 +257,7 @@ main { max-width: 1200px; margin: auto; padding: 0 26px; }
   .scanner-layout, .safety-layout { grid-template-columns: 1fr; gap: 10px; }
   .scanner-panel, .context-panel { padding: 15px; }
   .patient-intake { padding: 15px; }
+  .dosing-handoff { padding: 15px; }
   .patient-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 9px; }
   .clear-session-button { padding: 0 8px; font-size: 9px; }
   .section-heading h2 { font-size: 22px; }.eyebrow { font-size: 7px; }
@@ -244,6 +271,8 @@ main { max-width: 1200px; margin: auto; padding: 0 26px; }
   .context-panel { padding-bottom: 16px; }
   .result-section { margin-top: 10px; }.result-banner { padding: 13px; gap: 9px; }.result-icon { width: 30px; height: 30px; flex-basis: 30px; }.result-banner h2 { font-size: 13px; }
   .result-status { display: none; }
+  .regimen-details { grid-template-columns: 1fr; }
+  .copy-note-button { width: 100%; }
   .advice-grid { grid-template-columns: 1fr; gap: 7px; }.advice-card { min-height: 0; padding: 12px; }.advice-card h3 { margin-top: 8px; }
   .signoff-bar { align-items: flex-start; padding: 10px; }.signoff-required { display: none; }
   .reference-panel, .stewardship-panel { padding: 16px; }.reference-list, .condition-card-list { grid-template-columns: 1fr; }.filter-row { overflow-x: auto; padding-bottom: 2px; }.filter-chip { flex: 0 0 auto; }

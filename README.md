@@ -15,13 +15,13 @@ Create a production build with `npm run build`, then preview it with `npm run pr
 
 - Choose **Control + Test**, **Control only**, or **Invalid / No control** under Manual read. This simulator is deterministic and does not require a physical strip.
 - Select one of the sample presets to populate both strip outcome and non-identifying clinical context.
-- Use the **Stewardship** tab to search/filter UCG 2023 and WHO AWaRe condition cards. The selected condition is shared with the Condition / Diagnosis field in Step 1.
+- Use the **Stewardship** tab to search/filter UCG 2023 and WHO AWaRe condition cards. The selected condition is shared with the Condition / Diagnosis field in Step 1 and the dosing handoff.
 - On a mobile browser, use **Capture photo** to open the rear camera when supported, or **Upload image** to pick an existing photo. The on-screen frame is an alignment guide. The app checks image brightness/contrast only; confirm line patterns manually using the test kit instructions.
 - Try airplane mode after the first visit to verify cached UI and UCG/AWaRe notes.
 
 ## Privacy, clinical use, and limits
 
-No patient identifiers or free-text patient data are collected. Context selections stay in page memory only and are cleared on refresh/close; selected image previews are also in-memory object URLs. Nothing is uploaded or persisted. This is prototype decision support, not a validated diagnostic, medical device, or autonomous prescribing tool. It does not diagnose infection, calculate doses, or replace culture/susceptibility, a qualified clinician or pharmacist, the current Uganda Clinical Guidelines, or facility antimicrobial policy. Verify local guidance before any treatment decision; urgent clinical deterioration requires immediate assessment.
+Patient identifiers, clinical context, and free text entered in the intake stay in volatile page memory only and are cleared on refresh/close; selected image previews are also in-memory object URLs. Nothing is uploaded or persisted. The dosing handoff displays selected regimens only where the repository's Uganda Clinical Guidelines 2023 PDF confirms them; weight-based figures are calculations for licensed clinician/pharmacist verification, not prescriptions. This is prototype decision support, not a validated diagnostic, medical device, or autonomous prescribing tool. It does not diagnose infection or replace culture/susceptibility, the current Uganda Clinical Guidelines, or facility antimicrobial policy. Verify the regimen, dose caps, formulation, renal function, and local guidance before any treatment decision; urgent clinical deterioration requires immediate assessment.
 
 The app's stewardship notes distinguish established concepts from prototype logic. They are intentionally conservative and are not a complete reproduction of Uganda Clinical Guidelines. WHO AWaRe labels are provided as reference categories, not a patient-specific prescription.
 

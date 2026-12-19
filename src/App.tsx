@@ -5,6 +5,7 @@ import StewardshipResult from './components/StewardshipResult';
 import UcgReference from './components/UcgReference';
 import PipelineAndSafety from './components/PipelineAndSafety';
 import PatientIntake, { initialPatientSession, type PatientSession } from './components/PatientIntake';
+import ClinicalDosingHandoff from './components/ClinicalDosingHandoff';
 import StewardshipConditions from './components/StewardshipConditions';
 import type { ClinicalContext, StripOutcome } from './data/ucgAwareRules';
 import type { ConditionId } from './data/conditionStewardship';
@@ -44,6 +45,29 @@ export default function App() {
     setSessionKey(key => key + 1);
   }
 
+  function handlePatientChange(nextPatient: PatientSession) {
+    setPatientSession(nextPatient);
+    setContext(previous => ({
+      ...previous,
+      pregnancy: nextPatient.pregnancyStatus === 'unknown'
+        ? 'unknown'
+        : nextPatient.pregnancyStatus === 'not-pregnant' ? 'no' : 'yes',
+    }));
+  }
+
+  function handleContextChange(nextContext: ClinicalContext) {
+    setContext(nextContext);
+    if (nextContext.pregnancy !== context.pregnancy) {
+      setPatientSession(previous => ({
+        ...previous,
+        pregnancyStatus: nextContext.pregnancy === 'unknown'
+          ? 'unknown'
+          : nextContext.pregnancy === 'no' ? 'not-pregnant' : 'pregnant',
+        pregnancyTrimester: nextContext.pregnancy === 'yes' ? previous.pregnancyTrimester : 'unknown',
+      }));
+    }
+  }
+
   return (
     <div className="app-shell">
       <header className="topbar">
@@ -68,8 +92,9 @@ export default function App() {
           <button onClick={() => setTab('about')} className={tab === 'about' ? 'active' : ''}><Check size={16} /> Pipeline & safety</button>
         </nav>
         {tab === 'read' && <>
-          <PatientIntake value={patientSession} onChange={setPatientSession} onClear={clearPatientSession} />
-          <StripScanner key={sessionKey} outcome={outcome} onOutcomeChange={setOutcome} context={context} onContextChange={setContext} />
+          <PatientIntake value={patientSession} onChange={handlePatientChange} onClear={clearPatientSession} />
+          <ClinicalDosingHandoff patient={patientSession} renalConcern={context.renalConcern} outcome={outcome} />
+          <StripScanner key={sessionKey} outcome={outcome} onOutcomeChange={setOutcome} context={context} onContextChange={handleContextChange} />
           <StewardshipResult outcome={outcome} context={context} />
         </>}
         {tab === 'stewardship' && (

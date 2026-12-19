@@ -3,6 +3,8 @@ import { conditionStewardship, type ConditionId } from '../data/conditionSteward
 
 export type AgeGroup = 'neonate' | 'infant' | 'child' | 'adolescent' | 'adult';
 export type PatientSex = 'female' | 'male' | 'other';
+export type PregnancyStatus = 'unknown' | 'not-pregnant' | 'pregnant' | 'lactating';
+export type PregnancyTrimester = 'unknown' | 'first' | 'second' | 'third';
 type PatientCondition = ConditionId | '' | 'other-infection' | 'undetermined';
 
 export interface PatientSession {
@@ -12,7 +14,10 @@ export interface PatientSession {
   age: string;
   weightKg: string;
   sex: PatientSex | '';
-  pregnantOrLactating: boolean;
+  pregnancyStatus: PregnancyStatus;
+  pregnancyTrimester: PregnancyTrimester;
+  gestationalAgeWeeks: string;
+  neonatalAgeConfirmed: boolean;
   conditionId: PatientCondition;
   previousMedications: string;
   currentMedications: string;
@@ -26,7 +31,10 @@ export const initialPatientSession: PatientSession = {
   age: '',
   weightKg: '',
   sex: '',
-  pregnantOrLactating: false,
+  pregnancyStatus: 'unknown',
+  pregnancyTrimester: 'unknown',
+  gestationalAgeWeeks: '',
+  neonatalAgeConfirmed: false,
   conditionId: '',
   previousMedications: '',
   currentMedications: '',
@@ -79,6 +87,19 @@ export default function PatientIntake({ value, onChange, onClear }: Props) {
         <label className="field-label">Age{ageUnit ? ` (${ageUnit})` : ''}
           <input type="number" min="0" step="any" value={value.age} onChange={event => update('age', event.target.value)} />
         </label>
+        {value.ageGroup === 'neonate' && <>
+          <label className="field-label">Gestational age at birth (weeks)
+            <input type="number" min="1" max="45" step="any" value={value.gestationalAgeWeeks} onChange={event => update('gestationalAgeWeeks', event.target.value)} />
+          </label>
+          <label className="field-label neonatal-confirmation">
+            <input
+              type="checkbox"
+              checked={value.neonatalAgeConfirmed}
+              onChange={event => update('neonatalAgeConfirmed', event.target.checked)}
+            />
+            <span>Gestational and postnatal age confirmed with the treating team</span>
+          </label>
+        </>}
         <label className="field-label">Weight (kg)
           <input type="number" min="0" step="any" value={value.weightKg} onChange={event => update('weightKg', event.target.value)} />
         </label>
@@ -100,18 +121,28 @@ export default function PatientIntake({ value, onChange, onClear }: Props) {
             <option value="undetermined">Not yet determined</option>
           </select>
         </label>
-        <div className="field-label pregnancy-toggle-field">
-          Pregnancy / Lactation
-          <label className="toggle-control">
-            <input
-              type="checkbox"
-              checked={value.pregnantOrLactating}
-              onChange={event => update('pregnantOrLactating', event.target.checked)}
-            />
-            <span className="toggle-track" aria-hidden="true" />
-            <span>{value.pregnantOrLactating ? 'Yes' : 'No'}</span>
-          </label>
-        </div>
+        <label className="field-label">Pregnancy / Lactation
+          <select
+            value={value.pregnancyStatus}
+            onChange={event => update('pregnancyStatus', event.target.value as PregnancyStatus)}
+          >
+            <option value="unknown">Not assessed</option>
+            <option value="not-pregnant">Not pregnant / not lactating</option>
+            <option value="pregnant">Pregnant</option>
+            <option value="lactating">Lactating</option>
+          </select>
+        </label>
+        {value.pregnancyStatus === 'pregnant' && <label className="field-label">Pregnancy trimester
+          <select
+            value={value.pregnancyTrimester}
+            onChange={event => update('pregnancyTrimester', event.target.value as PregnancyTrimester)}
+          >
+            <option value="unknown">Not assessed</option>
+            <option value="first">First</option>
+            <option value="second">Second</option>
+            <option value="third">Third</option>
+          </select>
+        </label>}
         <label className="field-label">Previous Medications
           <textarea value={value.previousMedications} onChange={event => update('previousMedications', event.target.value)} rows={2} />
         </label>
