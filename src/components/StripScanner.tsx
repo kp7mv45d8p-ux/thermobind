@@ -150,7 +150,7 @@ export default function StripScanner({ outcome, onOutcomeChange, context, onCont
           <div><p className="eyebrow">02 / NON-IDENTIFYING CONTEXT</p><h2>Clinical picture</h2></div>
           <span className="step-count">4 checks</span>
         </div>
-        <p className="panel-intro">No patient details. Choose only what changes the guidance.</p>
+        <p className="panel-intro">Choose the clinical context that changes the guidance.</p>
         <label className="field-label">Suspected syndrome
           <select value={context.syndrome} onChange={event => updateContext('syndrome', event.target.value as ClinicalContext['syndrome'])}>
             <option value="uti">Urinary tract infection</option>
@@ -176,7 +176,7 @@ export default function StripScanner({ outcome, onOutcomeChange, context, onCont
             </select>
           </label>
         </div>
-        <div className="local-only-note"><span className="lock-mark">⌑</span><span><strong>No patient records</strong><br />Selections exist in memory only and clear when you refresh or close this page.</span></div>
+        <div className="local-only-note"><span className="lock-mark">⌑</span><span><strong>Session only</strong><br />Selections exist in memory only and clear when you refresh or close this page.</span></div>
       </section>
     </div>
   );

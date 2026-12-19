@@ -4,6 +4,7 @@ import StripScanner from './components/StripScanner';
 import StewardshipResult from './components/StewardshipResult';
 import UcgReference from './components/UcgReference';
 import PipelineAndSafety from './components/PipelineAndSafety';
+import PatientIntake, { initialPatientSession, type PatientSession } from './components/PatientIntake';
 import type { ClinicalContext, StripOutcome } from './data/ucgAwareRules';
 
 type Tab = 'read' | 'reference' | 'about';
@@ -14,6 +15,8 @@ export default function App() {
   const [tab, setTab] = useState<Tab>('read');
   const [outcome, setOutcome] = useState<StripOutcome>('unread');
   const [context, setContext] = useState<ClinicalContext>(initialContext);
+  const [patientSession, setPatientSession] = useState<PatientSession>(initialPatientSession);
+  const [sessionKey, setSessionKey] = useState(0);
   const [online, setOnline] = useState(() => typeof navigator === 'undefined' || navigator.onLine);
 
   useEffect(() => {
@@ -30,6 +33,13 @@ export default function App() {
     setOutcome('unread');
     setContext(initialContext);
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function clearPatientSession() {
+    setPatientSession(initialPatientSession);
+    setOutcome('unread');
+    setContext(initialContext);
+    setSessionKey(key => key + 1);
   }
 
   return (
@@ -55,13 +65,14 @@ export default function App() {
           <button onClick={() => setTab('about')} className={tab === 'about' ? 'active' : ''}><Check size={16} /> Pipeline & safety</button>
         </nav>
         {tab === 'read' && <>
-          <StripScanner outcome={outcome} onOutcomeChange={setOutcome} context={context} onContextChange={setContext} />
+          <PatientIntake value={patientSession} onChange={setPatientSession} onClear={clearPatientSession} />
+          <StripScanner key={sessionKey} outcome={outcome} onOutcomeChange={setOutcome} context={context} onContextChange={setContext} />
           <StewardshipResult outcome={outcome} context={context} />
         </>}
         {tab === 'reference' && <UcgReference />}
         {tab === 'about' && <PipelineAndSafety />}
       </main>
-      <footer className="footer"><span>THERMOBIND <i>×</i> BIOVANTIQ</span><span>Prototype decision support · Not a medical device</span><span>LOCAL FIRST <b>·</b> NO PATIENT RECORDS</span></footer>
+      <footer className="footer"><span>THERMOBIND <i>×</i> BIOVANTIQ</span><span>Prototype decision support · Not a medical device</span><span>LOCAL FIRST <b>·</b> SESSION ONLY</span></footer>
       <div className="mobile-bottom-space" />
     </div>
   );
